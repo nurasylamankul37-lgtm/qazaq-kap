@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ҚАЗАҚ КАП | STANDOFF 2</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+background:#080808;
+color:white;
+font-family:Arial,sans-serif;
+}
+
+header{
+background:#0c0c0cf5;
+padding:18px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+border-bottom:1px solid #600;
+position:sticky;
+top:0;
+z-index:10;
+}
+
+.logo{
+font-size:21px;
+font-weight:900;
+font-style:italic;
+}
+
+.red{
+color:#ff182f;
+}
+
+.online{
+color:#ff384c;
+font-size:11px;
+font-weight:bold;
+border:1px solid #8c1422;
+padding:8px 12px;
+border-radius:20px;
+}
+
+.hero{
+min-height:680px;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+text-align:center;
+padding:50px 15px;
+background:
+repeating-linear-gradient(
+125deg,
+transparent 0px,
+transparent 38px,
+#ff000008 39px,
+#ff000008 40px
+),
+radial-gradient(ellipse at center,
+#5a000d,#190006,#080808 75%);
+}
+
+.cup{
+font-size:80px;
+filter:drop-shadow(0 0 25px #ff000077);
+animation:move 3s infinite ease-in-out;
+}
+
+@keyframes move{
+0%,100%{transform:translateY(0)}
+50%{transform:translateY(-12px)}
+}
+
+.game{
+letter-spacing:6px;
+font-size:13px;
+color:#ff5367;
+margin-top:25px;
+font-weight:bold;
+}
+
+h1{
+font-size:clamp(45px,11vw,100px);
+font-weight:900;
+font-style:italic;
+margin:15px 0;
+line-height:1.05;
+text-shadow:0 0 30px #ff000055;
+}
+
+.slogan{
+color:#bbb;
+font-size:15px;
+margin:15px 0 25px;
+}
+
+.formats{
+display:flex;
+gap:12px;
+margin-bottom:28px;
+}
+
+.format{
+background:#12080a;
+border:1px solid #a51c2b;
+padding:15px 22px;
+color:white;
+font-size:19px;
+font-weight:900;
+border-radius:10px;
+transition:.3s;
+cursor:pointer;
+}
+
+.format.active{
+background:#e60020;
+box-shadow:0 0 25px #ff002677;
+transform:scale(1.06);
+}
+
+.mainbtn{
+display:inline-block;
+background:linear-gradient(115deg,#ff1836,#b50017);
+color:white;
+padding:19px 30px;
+border-radius:10px;
+text-decoration:none;
+font-weight:900;
+font-size:16px;
+box-shadow:0 0 25px #ff002645;
+border:none;
+cursor:pointer;
+transition:.3s;
+}
+
+.mainbtn:active{
+transform:scale(.96);
+}
+
+.free{
+margin-top:20px;
+color:#bbb;
+font-size:14px;
+}
+
+section{
+max-width:850px;
+margin:auto;
+padding:45px 16px;
+scroll-margin-top:70px;
+}
+
+h2{
+text-align:center;
+font-size:25px;
+margin-bottom:25px;
+font-weight:900;
+font-style:italic;
+}
+
+.grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:12px;
+}
+
+.card{
+background:linear-gradient(145deg,#1b1b1b,#101010);
+padding:25px 8px;
+border:1px solid #3d2025;
+border-radius:15px;
+text-align:center;
+}
+
+.icon{
+font-size:34px;
+margin-bottom:12px;
+}
+
+.card h3{
+color:#ff344a;
+font-size:19px;
+margin-bottom:8px;
+}
+
+.card p{
+color:#aaa;
+font-size:13px;
+}
+
+.team{
+display:flex;
+align-items:center;
+justify-content:space-between;
+background:#131313;
+border:1px solid #302022;
+border-radius:12px;
+margin-bottom:12px;
+padding:18px;
+}
+
+.teamnum{
+background:#40000b;
+color:#ff354e;
+font-weight:900;
+padding:12px;
+border-radius:8px;
+margin-right:12px;
+}
+
+.empty{
+color:#999;
+font-size:13px;
+}
+
+.match{
+background:#151515;
+border:1px solid #422027;
+border-left:4px solid red;
+border-radius:12px;
+padding:20px;
+margin-bottom:16px;
+}
+
+.matchtitle{
+color:#ff334b;
+font-size:12px;
+letter-spacing:2px;
+margin-bottom:20px;
+font-weight:bold;
+}
+
+.battle{
+display:flex;
+justify-content:space-between;
+align-items:center;
+font-size:14px;
+font-weight:bold;
+gap:10px;
+}
+
+.vs{
+color:red;
+font-size:20px;
+font-style:italic;
+}
+
+.final{
+border:1px solid #ef0024;
+background:linear-gradient(130deg,#320008,#12090b);
+box-shadow:0 0 20px #ff000020;
+}
+
+.rules{
+background:#141414;
+border-radius:15px;
+border:1px solid #342025;
+padding:20px;
+}
+
+.rule{
+padding:15px 0;
+border-bottom:1px solid #2b2b2b;
+font-size:14px;
+line-height:1.6;
+}
+
+.rule:last-child{
+border:none;
+}
+
+.rule strong{
+color:#ff3347;
+margin-right:10px;
+}
+
+form{
+background:#141414;
+padding:22px;
+border-radius:16px;
+border:1px solid #6c1420;
+max-width:500px;
+margin:auto;
+}
+
+label{
+display:block;
+font-size:14px;
+margin-bottom:9px;
+color:#ddd;
+}
+
+input,select{
+width:100%;
+padding:16px;
+background:#090909;
+color:white;
+border:1px solid #383838;
+border-radius:10px;
+margin-bottom:18px;
+font-size:16px;
+outline:none;
+}
+
+input:focus,select:focus{
+border-color:#ff002b;
+box-shadow:0 0 12px #ff000022;
+}
+
+.whatsapp{
+width:100%;
+padding:18px;
+border:none;
+border-radius:10px;
+background:#128c49;
+color:white;
+font-weight:900;
+font-size:16px;
+cursor:pointer;
+}
+
+.note{
+text-align:center;
+font-size:12px;
+color:#aaa;
+margin-top:16px;
+line-height:1.6;
+}
+
+footer{
+text-align:center;
+padding:35px 15px;
+border-top:1px solid #441018;
+color:#888;
+font-size:13px;
+line-height:2;
+}
+
+@media(min-width:700px){
+.grid{
+grid-template-columns:repeat(4,1fr);
+}
+}
+
+@media(prefers-reduced-motion:reduce){
+*{
+animation:none!important;
+transition:none!important;
+scroll-behavior:auto!important;
+}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">
+ҚАЗАҚ <span class="red">КАП</span>
+</div>
+<div class="online">● ТЕГІН ТУРНИР</div>
+</header>
+
+<div class="hero">
+
+<div class="cup">🏆</div>
+
+<div class="game">STANDOFF 2</div>
+
+<h1>
+ҚАЗАҚ <span class="red">КАП</span>
+</h1>
+
+<p class="slogan">
+Командаңды жина. Жеңіске жет!
+</p>
+
+<div class="formats">
+<button class="format active"
+onclick="choose(3)">3x3</button>
+
+<button class="format"
+onclick="choose(4)">4x4</button>
+
+<button class="format"
+onclick="choose(5)">5x5</button>
+</div>
+
+<a href="#register" class="mainbtn">
+ТІРКЕЛУ →
+</a>
+
+<div class="free">
+🔥 4 КОМАНДА • ҚАТЫСУ ТЕГІН
+</div>
+
+</div>
+
+<section>
+
+<h2>ТУРНИР <span class="red">ТУРАЛЫ</span></h2>
+
+<div class="grid">
+
+<div class="card">
+<div class="icon">👥</div>
+<h3>4 КОМАНДА</h3>
+<p>Команда саны</p>
+</div>
+
+<div class="card">
+<div class="icon">💸</div>
+<h3>ТЕГІН</h3>
+<p>Қатысу ақысы</p>
+</div>
+
+<div class="card">
+<div class="icon">⚔️</div>
+<h3>3x3 / 4x4 / 5x5</h3>
+<p>Ойын форматы</p>
+</div>
+
+<div class="card">
+<div class="icon">📅</div>
+<h3>ЖАҚЫНДА</h3>
+<p>Басталу күні</p>
+</div>
+
+</div>
+</section>
+
+<section>
+
+<h2>ҚАТЫСУШЫ <span class="red">КОМАНДАЛАР</span></h2>
+
+<div class="team">
+<div><span class="teamnum">01</span>Команда</div>
+<span class="empty">Бос орын</span>
+</div>
+
+<div class="team">
+<div><span class="teamnum">02</span>Команда</div>
+<span class="empty">Бос орын</span>
+</div>
+
+<div class="team">
+<div><span class="teamnum">03</span>Команда</div>
+<span class="empty">Бос орын</span>
+</div>
+
+<div class="team">
+<div><span class="teamnum">04</span>Команда</div>
+<span class="empty">Бос орын</span>
+</div>
+
+</section>
+
+<section>
+
+<h2>ТУРНИР <span class="red">КЕСТЕСІ</span></h2>
+
+<div class="match">
+<div class="matchtitle">1-ЖАРТЫЛАЙ ФИНАЛ</div>
+<div class="battle">
+<span>Команда №1</span>
+<span class="vs">VS</span>
+<span>Команда №2</span>
+</div>
+</div>
+
+<div class="match">
+<div class="matchtitle">2-ЖАРТЫЛАЙ ФИНАЛ</div>
+<div class="battle">
+<span>Команда №3</span>
+<span class="vs">VS</span>
+<span>Команда №4</span>
+</div>
+</div>
+
+<div class="match final">
+<div class="matchtitle">🏆 ҮЛКЕН ФИНАЛ</div>
+<div class="battle">
+<span>1-жеңімпаз</span>
+<span class="vs">VS</span>
+<span>2-жеңімпаз</span>
+</div>
+</div>
+
+</section>
+
+<section>
+
+<h2>ТУРНИР <span class="red">ЕРЕЖЕЛЕРІ</span></h2>
+
+<div class="rules">
+
+<div class="rule">
+<strong>01</strong>
+Турнирге қатысу тегін.
+</div>
+
+<div class="rule">
+<strong>02</strong>
+Чит қолдануға қатаң тыйым салынады.
+</div>
+
+<div class="rule">
+<strong>03</strong>
+Қарсыластарды қорлауға болмайды.
+</div>
+
+<div class="rule">
+<strong>04</strong>
+Ойынға кешікпеу керек.
+</div>
+
+<div class="rule">
+<strong>05</strong>
+Команда құрамында форматқа сәйкес
+3, 4 немесе 5 ойыншы болуы керек.
+</div>
+
+<div class="rule">
+<strong>06</strong>
+Әр ойыншы өзінің ойын ID нөмірін көрсетуі керек.
+</div>
+
+<div class="rule">
+<strong>07</strong>
+Ереже бұзған команда турнирден шығарылуы мүмкін.
+</div>
+
+</div>
+</section>
+
+<section id="register">
+
+<h2>ТУРНИРГЕ <span class="red">ТІРКЕЛУ</span></h2>
+
+<form id="reg">
+
+<label for="team">Команда атауы</label>
+<input id="team" placeholder="Мысалы: QAZAQ"
+maxlength="40" required>
+
+<label for="captain">Капитанның никнеймі</label>
+<input id="captain" placeholder="Никнейм"
+maxlength="40" required>
+
+<label for="size">Ойын форматы</label>
+
+<select id="size" onchange="choose(this.value)">
+<option value="3">3x3</option>
+<option value="4">4x4</option>
+<option value="5">5x5</option>
+</select>
+
+<div id="players"></div>
+
+<button class="whatsapp" type="submit">
+📲 WhatsApp арқылы тіркелу
+</button>
+
+<p class="note">
+Өтінімді WhatsApp арқылы ұйымдастырушыға
+жіберіңіз. Тіркелу ұйымдастырушы растағаннан
+кейін аяқталады.
+</p>
+
+</form>
+
+</section>
+
+<footer>
+<div class="logo">
+ҚАЗАҚ <span class="red">КАП</span>
+</div>
+<p>STANDOFF 2 | Әуесқойлар турнирі</p>
+<p>🇰🇿 ҚАЗАҚСТАН • 2026</p>
+</footer>
+
+<script>
+
+// ОСЫ ЖЕРГЕ WHATSAPP НӨМІРІҢДІ ЖАЗ
+// Мысалы: 77001234567
+
+const phone = "";
+
+const size = document.getElementById("size");
+const players = document.getElementById("players");
+
+function choose(n){
+
+n = Number(n);
+
+size.value = n;
+
+const old = Array.from(
+players.querySelectorAll("input")
+).map(item => item.value);
+
+players.innerHTML = "";
+
+for(let i=1;i<=n;i++){
+
+let label = document.createElement("label");
+
+label.textContent = i+"-ойыншының ID нөмірі";
+label.htmlFor = "id"+i;
+
+let input = document.createElement("input");
+
+input.placeholder = "Standoff 2 ID";
+input.id = "id"+i;
+input.inputMode = "numeric";
+input.required = true;
+input.pattern = "[0-9]+";
+input.maxLength = 20;
+input.value = old[i-1] || "";
+
+players.append(label,input);
+}
+
+document.querySelectorAll(".format")
+.forEach((button,index)=>{
+
+button.classList.toggle(
+"active",index+3===n
+);
+
+});
+
+}
+
+choose(3);
+
+document.getElementById("reg")
+.addEventListener("submit",function(e){
+
+e.preventDefault();
+
+let team = document.getElementById("team").value.trim();
+
+let captain = document.getElementById("captain").value.trim();
+
+let n = size.value;
+
+if(!team || !captain){
+alert("Барлық мәліметті толтырыңыз!");
+return;
+}
+
+let ids = Array.from(
+players.querySelectorAll("input")
+).map(item=>item.value.trim());
+
+if(new Set(ids).size !== ids.length){
+
+alert("Ойыншылардың ID нөмірлері қайталанбауы керек!");
+
+return;
+
+}
+
+let text =
+"🏆 ҚАЗАҚ КАП\n"+
+"━━━━━━━━━━━━━━\n"+
+"🎮 STANDOFF 2\n\n"+
+"👥 Команда: "+team+"\n"+
+"👑 Капитан: "+captain+"\n"+
+"⚔️ Формат: "+n+"x"+n+"\n\n"+
+"📋 Ойыншылар ID:\n";
+
+ids.forEach((id,i)=>{
+
+text += (i+1)+". "+id+"\n";
+
+});
+
+text += "\n✅ Турнирге қатысқымыз келеді!";
+
+if(!phone){
+
+alert("WhatsApp ашылғанда ұйымдастырушының чатын таңдаңыз.");
+
+}
+
+window.location.href =
+"https://wa.me/"+phone+
+"?text="+encodeURIComponent(text);
+
+});
+
+</script>
+
+</body>
+</html>
